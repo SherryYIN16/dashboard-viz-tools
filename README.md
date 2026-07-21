@@ -27,10 +27,6 @@ We offer a curated set of visual styles to ensure your dashboard matches your de
 3. **Usage**: Use the \demo/dashboard_cn.html\ or \dashboard_en.html\ as your starter template.
 4. **Integration**: Customize charts by modifying the \window.onload\ script block or by leveraging the pre-defined skills.
 
-## Skills Integration
-This project includes modular skill definitions in \.codex-plugin/skills/\.
-- \heatmap-chart.yaml\: Parameterized heatmap generation.
-- \iz-theme.yaml\: Visual theme management.
 
 ## License
 MIT
