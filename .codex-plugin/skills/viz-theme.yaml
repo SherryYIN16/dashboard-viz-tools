@@ -1,0 +1,13 @@
+﻿name: viz-theme
+description: "Defines visual themes for dashboard components."
+type: component
+code: |
+  const themes = {
+    'Electric-Studio': { accent: '#00d4ff', bg: '#030816', card: 'linear-gradient(180deg, rgba(15, 30, 60, 0.8) 0%, rgba(5, 12, 30, 0.8) 100%)' },
+    'Neon-Cyber': { accent: '#ff00ff', bg: '#000000', card: 'linear-gradient(180deg, rgba(30, 0, 30, 0.9) 0%, rgba(10, 0, 10, 0.9) 100%)' },
+    'Swiss-Modern': { accent: '#333333', bg: '#f4f4f4', card: '#ffffff' },
+    'Terminal-Green': { accent: '#00ff41', bg: '#0d0208', card: 'linear-gradient(180deg, rgba(0, 20, 0, 0.9) 0%, rgba(0, 10, 0, 0.9) 100%)' }
+  };
+  function getTheme(name) {
+    return themes[name] || themes['Electric-Studio'];
+  }

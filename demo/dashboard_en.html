@@ -1,0 +1,57 @@
+﻿<!DOCTYPE html>
+<html lang='en'>
+<head>
+    <meta charset='UTF-8'>
+    <title>Model Monitoring Dashboard</title>
+    <script src='../assets/echarts.min.js' charset='utf-8'></script>
+    <style>
+        :root {
+            --bg-color: #030816;
+            --card-bg: linear-gradient(180deg, rgba(15, 30, 60, 0.8) 0%, rgba(5, 12, 30, 0.8) 100%);
+            --border-color: #265599;
+            --text-main: #ffffff;
+            --text-dim: #99c2ff;
+            --accent-blue: #00d4ff;
+        }
+        body { margin: 0; background-color: var(--bg-color); color: var(--text-main); font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+        .header { height: 50px; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: bold; color: #fff; border-bottom: 1px solid var(--border-color); background: rgba(10, 25, 55, 0.5); letter-spacing: 2px; }
+        .viewport { padding: 15px; flex-grow: 1; overflow-y: auto; }
+        .main { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+        .card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 4px; padding: 15px; min-height: 300px; display: flex; flex-direction: column; position: relative; }
+        .title { font-size: 16px; margin-bottom: 10px; color: var(--text-dim); border-bottom: 1px solid var(--accent-blue); padding-bottom: 5px; text-align: center; }
+        .chart-area { flex-grow: 1; width: 100%; min-height: 200px; }
+    </style>
+</head>
+<body>
+    <div class='header'>Model Monitoring Dashboard</div>
+    <div class='viewport'>
+        <div class='main'>
+            <div class='card'><div class='title'>Model Call Volume (Trend Line)</div><div id='chart1' class='chart-area'></div></div>
+            <div class='card'><div class='title'>Dept Usage Top 10 (Bar)</div><div id='chart2' class='chart-area'></div></div>
+            <div class='card'><div class='title'>Scenario Category (Ring)</div><div id='chart3' class='chart-area'></div></div>
+            <div class='card'><div class='title'>System Health (Gauge)</div><div id='chart4' class='chart-area'></div></div>
+            <div class='card'><div class='title'>Daily New Models (Heatmap)</div><div id='chart5' class='chart-area'></div></div>
+            <div class='card'><div class='title'>Algorithm Category (Pie)</div><div id='chart6' class='chart-area'></div></div>
+        </div>
+    </div>
+    <script>
+        window.onload = function() {
+            const charts = [
+                { id: 'chart1', option: { xAxis: { type: 'category', data: ['Mon', 'Tue', 'Wed'], axisLabel: { color: '#99c2ff' } }, yAxis: { show: false }, series: [{ type: 'line', data: [120, 200, 150], color: '#00d4ff' }] } },
+                { id: 'chart2', option: { xAxis: { type: 'category', data: ['D1', 'D2', 'D3'], axisLabel: { color: '#99c2ff' } }, yAxis: { show: false }, series: [{ type: 'bar', data: [40, 70, 30], color: '#00d4ff' }] } },
+                { id: 'chart3', option: { series: [{ type: 'pie', radius: ['50%', '70%'], data: [{value: 30, name: 'S1'}, {value: 70, name: 'S2'}], label: { color: '#fff' } }] } },
+                { id: 'chart4', option: { series: [{ type: 'gauge', data: [{value: 85}], detail: { formatter: '{value}%', color: '#fff' }, axisLine: { lineStyle: { color: [[1, '#00d4ff']] } } }] } },
+                { id: 'chart5', option: { xAxis: { type: 'category', data: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], axisLabel: { color: '#99c2ff' } }, yAxis: { type: 'category', data: ['Week 1', 'Week 2', 'Week 3', 'Week 4'], axisLabel: { color: '#99c2ff' } }, visualMap: { min: 0, max: 20, calculable: true, orient: 'horizontal', left: 'center', bottom: '0%', textStyle: { color: '#fff' }, inRange: { color: ['#00467F', '#00d4ff'] } }, series: [{ type: 'heatmap', data: [[0,0,5],[1,0,10],[2,0,8],[3,0,12],[4,0,15],[5,0,7],[6,0,9],[0,1,12],[1,1,15],[2,1,9],[3,1,14],[4,1,18],[5,1,10],[6,1,13],[0,2,8],[1,2,11],[2,2,15],[3,2,10],[4,2,12],[5,2,9],[6,2,14],[0,3,10],[1,3,13],[2,3,12],[3,3,16],[4,3,19],[5,3,11],[6,3,15]], label: { show: true }, emphasis: { itemStyle: { shadowBlur: 10, shadowColor: 'rgba(0, 0, 0, 0.5)' } } }] } },
+                { id: 'chart6', option: { series: [{ type: 'pie', data: [{value: 50, name: 'Algo1'}, {value: 50, name: 'Algo2'}], label: { color: '#fff' } }] } }
+            ];
+            charts.forEach(c => {
+                const dom = document.getElementById(c.id);
+                if (dom) {
+                    const myChart = echarts.init(dom);
+                    myChart.setOption(c.option);
+                }
+            });
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+﻿name: heatmap-chart
+description: "Generates a flexible heatmap chart configuration for ECharts with adjustable dimensions and color range."
+type: component
+code: |
+  function getHeatmapOption(data, xAxisData, yAxisData, colorRange = ['#00467F', '#00d4ff']) {
+    return {
+      xAxis: { type: 'category', data: xAxisData, axisLabel: { color: '#99c2ff' } },
+      yAxis: { type: 'category', data: yAxisData, axisLabel: { color: '#99c2ff' } },
+      visualMap: { min: 0, max: 20, calculable: true, orient: 'horizontal', left: 'center', bottom: '0%', textStyle: { color: '#fff' }, inRange: { color: colorRange } },
+      series: [{
+        type: 'heatmap',
+        data: data,
+        label: { show: true },
+        emphasis: { itemStyle: { shadowBlur: 10, shadowColor: 'rgba(0, 0, 0, 0.5)' } }
+      }]
+    };
+  }

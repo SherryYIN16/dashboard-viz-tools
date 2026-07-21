@@ -1,0 +1,127 @@
+﻿<!DOCTYPE html>
+<html lang='zh-CN'>
+<head>
+    <meta charset='UTF-8'>
+    <title>模型效能监控大屏</title>
+    <script src="../assets/echarts.min.js"></script>
+    
+    <style>
+        :root {
+            --bg-color: #030816;
+            --card-bg: linear-gradient(180deg, rgba(15, 30, 60, 0.8) 0%, rgba(5, 12, 30, 0.8) 100%);
+            --border-color: #265599;
+            --text-main: #ffffff;
+            --text-dim: #99c2ff;
+            --accent-blue: #00d4ff;
+            --accent-gold: #ffcc00;
+        }
+        body { margin: 0; background-color: var(--bg-color); color: var(--text-main); font-family: 'Microsoft YaHei', sans-serif; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+        .header { height: 50px; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: bold; color: #fff; border-bottom: 1px solid var(--border-color); background: rgba(10, 25, 55, 0.5); letter-spacing: 2px; }
+        .viewport { flex-grow: 1; overflow-y: auto; padding: 15px; }
+        .main { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+        .card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 4px; padding: 15px; display: flex; flex-direction: column; align-items: center; position: relative; min-height: 320px; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+        .title { font-size: 16px; margin-bottom: 10px; color: var(--text-dim); border-bottom: 1px solid var(--accent-blue); padding-bottom: 5px; width: 90%; text-align: center; font-weight: bold; }
+        .metrics-grid { display: flex; justify-content: center; gap: 15px; margin-bottom: 5px; width: 100%; }
+                .kpi-box { text-align: center; padding: 10px 15px; background: rgba(0, 212, 255, 0.15); border: 1px solid rgba(0, 212, 255, 0.3); border-radius: 6px; backdrop-filter: blur(4px); }
+        .kpi-num { font-size: 20px; font-weight: bold; color: #ffffff; }
+        .kpi-label { font-size: 10px; color: #99c2ff; margin-top: 4px; }
+        .chart-area { flex-grow: 1; width: 100%; min-height: 180px; }        .bar-container { display: flex; align-items: flex-end; gap: 8px; height: 100px; width: 80%; }
+        .bar { flex: 1; background: #00d4ff; }
+        .pie-chart { width: 100px; height: 100px; border-radius: 50%; background: conic-gradient(#00d4ff 0% 40%, #265599 40% 70%, #ffcc00 70% 100%); }
+        .radar-chart { width: 100px; height: 100px; background: rgba(0, 212, 255, 0.2); clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); }
+        .gauge-chart { width: 100px; height: 50px; border-radius: 100px 100px 0 0; border: 8px solid #00d4ff; border-bottom: none; }
+    </style>
+</head>
+<body>
+    <div class='header'>模型效能监控大屏</div>
+    <div class='viewport'>
+        <div class='main'>
+            <div class='card'><div class='title'>产品运营 (120个)</div><div class='metrics-grid'><div class='kpi-box'><div class='kpi-num'>4个</div><div class='kpi-label'>提升风险识别能力</div></div><div class='kpi-box'><div class='kpi-num'>3个</div><div class='kpi-label'>降低不良率</div></div></div><div id='chart-product' class='chart-area'></div></div>
+            <div class='card'><div class='title'>营销支持 (115个)</div><div class='metrics-grid'><div class='kpi-box'><div class='kpi-num'>7个</div><div class='kpi-label'>存款提升</div></div><div class='kpi-box'><div class='kpi-num'>8个</div><div class='kpi-label'>新客获取</div></div><div class='kpi-box'><div class='kpi-num'>5个</div><div class='kpi-label'>预警挽客</div></div></div><div id='chart-marketing' class='chart-area'></div></div>
+            <div class='card'><div class='title'>风险管理 (160个)</div><div class='metrics-grid'><div class='kpi-box'><div class='kpi-num'>6个</div><div class='kpi-label'>降低欺诈损失</div></div><div class='kpi-box'><div class='kpi-num'>2个</div><div class='kpi-label'>提升风险识别能力</div></div></div><div id='chart-risk' class='chart-area'></div></div>
+            <div class='card'><div class='title'>业务支持 (95个)</div><div class='metrics-grid'><div class='kpi-box'><div class='kpi-num'>2个</div><div class='kpi-label'>提升运营效率</div></div></div><div id='chart-business' class='chart-area'></div></div>
+            <div class='card'><div class='title'>报告与决策 (85个)</div><div class='metrics-grid'><div class='kpi-box'><div class='kpi-num'>4个</div><div class='kpi-label'>智能决策辅助</div></div></div><div id='chart-report' class='chart-area'></div></div>
+            <div class='card'><div class='title'>模型效能测算覆盖率</div><div id='chart-health' class='chart-area'></div></div>
+        </div>
+    </div>
+
+        <script>
+        function initMultiGauge(id, data) {
+            var myChart = echarts.init(document.getElementById(id));
+            myChart.setOption({
+                series: data.map((d, index) => ({
+                    type: "gauge",
+                    center: [(33 + index * 33) + "%", "50%"],
+                    radius: "55%",
+                    progress: { show: true, width: 8, itemStyle: { color: "#00d4ff" } },
+                    axisLine: { lineStyle: { width: 8 } },
+                    axisTick: { show: false },
+                    splitLine: { show: false },
+                    axisLabel: { show: false },
+                    detail: { valueAnimation: true, formatter: "{value}%", fontSize: 14, color: "#fff", offsetCenter: [0, "80%"] },
+                    title: { fontSize: 12, color: "#99c2ff", offsetCenter: [0, "120%"] },
+                    data: [{ value: d.value, name: d.name }]
+                })),
+            });
+        }
+        function initPie(id, data) {
+            var myChart = echarts.init(document.getElementById(id));
+            myChart.setOption({
+                series: [{
+                    type: "pie", radius: ["45%", "70%"], center: ["50%", "50%"],
+                    label: { show: true, formatter: "{b}\n{c}个", color: "#fff", fontSize: 10 },
+                    labelLine: { lineStyle: { color: "#72c3ff" } }, data: data
+                }]
+            });
+        }
+        function initRadar(id, data) {
+            var myChart = echarts.init(document.getElementById(id));
+            myChart.setOption({
+                radar: {
+                    indicator: data.map(d => ({ name: d.name, max: 100 })),
+                    axisName: { color: "#ffffff" },
+                    axisLine: { lineStyle: { color: "#00d4ff" } },
+                    splitLine: { lineStyle: { color: "#00d4ff" } },
+                    splitArea: { areaStyle: { color: ["rgba(0,0,0,0)", "rgba(0,0,0,0)"] } }
+                }, series: [{
+                    type: "radar",
+                    data: [{ value: data.map(d => d.value), itemStyle: { color: "#00d4ff" }, areaStyle: { color: "rgba(0,212,255,0.3)" } }]
+                }]
+            });
+        }
+        function initBar(id, data) {
+            var myChart = echarts.init(document.getElementById(id));
+            myChart.setOption({
+                xAxis: { type: "category", data: data.map(d => d.name), axisLabel: { color: "#99c2ff", fontSize: 10 } },
+                yAxis: { show: false }, series: [{ type: "bar", data: data.map(d => d.value), itemStyle: { color: "#00d4ff" }, label: { show: true, position: "top", color: "#fff", fontSize: 12, formatter: "{c}个" }, barWidth: "30%" }]
+            });
+        }
+        function initGauge(id) {
+            var myChart = echarts.init(document.getElementById(id));
+            myChart.setOption({
+                series: [{
+                    type: "gauge",
+                    progress: { show: true, width: 10, itemStyle: { color: "#00d4ff" } },
+                    axisLine: { lineStyle: { width: 10 } },
+                    axisTick: { show: false },
+                    splitLine: { length: 15, lineStyle: { width: 2, color: "#999" } },
+                    axisLabel: { distance: 20, color: "#99c2ff", fontSize: 10 },
+                    anchor: { show: true, showAbove: true, size: 20, itemStyle: { borderWidth: 10 } },
+                    detail: { valueAnimation: true, formatter: "{value}%", fontSize: 24, color: "#fff" },
+                    data: [{ value: 98.5 }]
+                }]
+            });
+        }
+        initPie("chart-product", [{value:40, name:"不良率"}, {value:30, name:"风控能力"}, {value:30, name:"审批效率"}]);
+        initRadar("chart-marketing", [{value:55, name:"存客"}, {value:45, name:"新客"}, {value:35, name:"预警挽客"}]);
+        initPie("chart-risk", [{value:60, name:"欺诈损失"}, {value:40, name:"拦截能力"}]);
+        initBar("chart-business", [{value:60, name:"人力节约"}, {value:40, name:"运营效率"}]);
+        initMultiGauge("chart-report", [{value:85, name:"采纳率"}, {value:92, name:"准确率"}]);
+        initGauge("chart-health");
+        
+        window.onresize = function() {
+            [document.getElementById("chart-product"), document.getElementById("chart-marketing"), document.getElementById("chart-risk"), document.getElementById("chart-business"), document.getElementById("chart-report"), document.getElementById("chart-health")].forEach(c => c && echarts.getInstanceByDom(c)?.resize());
+        };
+    </script>
+</body>
+</html>
