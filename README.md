@@ -1,35 +1,27 @@
-# Dashboard Viz Tools
+﻿# Efficiency Monitoring Dashboard
 
-A lightweight, offline-ready dashboard component library and visualization template, designed for high-security internal environments.
+A high-performance, offline-friendly cockpit for model monitoring, featuring a 6-grid layout with trend analysis, performance metrics, user segmentation, system health, heatmaps, and algorithmic overview.
 
-## Features
-- **Offline-Ready**: Full integration of local ECharts dependencies, no external CDN access required.
-- **Responsive Layouts**: Modular grid-based system (responsive design).
-- **AI-Assisted (Reusable Skills)**: Integrated Codex Skills for rapid generation of KPI cards, heatmaps, and various professional charts.
-- **Customizable**: Parameterized component design for flexible data injection and theme switching.
+## 💡 Project Philosophy
+We believe in **Engineering-First & Data-Driven**.
+This project is built to thrive in professional, secure environments, providing a standardized, reusable, and predictable development experience.
 
-## Visual Themes
-Built-in multiple themes to ensure a professional and unified cockpit experience.
+## ✨ Features
+- 🚀 Real-time Monitoring: Integrated dashboards for critical model efficiency metrics.
+- 📦 Offline-Ready: Built with lightweight JS components; zero external CDN dependency.
+- 🎨 Minimalist Aesthetic: Supports frosted-glass effects and a clean, professional theme.
 
-| Theme | Description |
-| :--- | :--- |
-| **Electric Studio** | Deep blue base with vibrant cyan accents, high-tech standard. |
-| **Neon Cyber** | Futuristic high-contrast, magenta and black aesthetics. |
-| **Swiss Modern** | Minimalist Bauhaus style, clean typography, geometric clarity. |
-| **Terminal Green** | Retro geek aesthetic, developer-centric hacker style. |
+## 🛠 Usage
+1. Open efficiency-dashboard-offline.html in any browser to view the dashboard.
+2. To create a new dashboard, use index_en.html as a templated base.
 
-## Quick Start
-1. **Clone**: Obtain all repository content.
-2. **Dependency Check**: Ensure \assets/echarts.min.js\ is present (core for offline execution).
-3. **Launch Demo**: Open \demo/dashboard_cn.html\ or \demo/dashboard_en.html\ to view.
-4. **Development**: Modify the \window.onload\ script block or call pre-defined Skills in \.codex-plugin/skills/\ to generate components.
-
-## Project Structure
+## 📂 Project Structure
 | Path | Description |
 | :--- | :--- |
-| /.codex-plugin/ | Plugin configuration and AI Skill definitions. |
-|   /skills/ | Modular AI components (e.g., heatmap-chart, viz-theme). |
-| /assets/ | Offline resource files (echarts.min.js). |
-| /demo/ | Dashboard demo templates. |
-| /docs/ | Project documentation and layout guides. |
-| README.md | Project entry instructions. |
+| /demo/ | Contains dashboard templates and offline demonstration files. |
+| /.codex-plugin/ | Automated AI Skill definitions for rapid visualization generation. |
+| efficiency-dashboard-offline.html | Core offline dashboard interface. |
+| README.md | English project documentation. |
+
+## 📜 License
+MIT
